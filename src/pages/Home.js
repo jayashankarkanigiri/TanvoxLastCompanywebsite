@@ -83,7 +83,7 @@ const Home = () => {
           scrollTrigger: { trigger: archRef.current, start: "top 70%", toggleActions: "play reverse play reverse" }
         }
       );
-      
+
       const archImages = archRef.current.querySelectorAll('.group\\/img');
       gsap.fromTo(archImages,
         { opacity: 0, scale: 0.8, x: (i) => i % 2 === 0 ? 50 : -50 },
@@ -219,13 +219,13 @@ const Home = () => {
             <div className="relative order-2 lg:order-1">
               <div className="absolute -inset-4 bg-gradient-to-r from-blue-600/10 to-purple-600/10 blur-3xl rounded-[32px]"></div>
               <div ref={imageRef} className="relative z-10 overflow-hidden group hover:-translate-y-2 transition-transform duration-700">
-                  <img
-                    fetchPriority="high"
-                    decoding="async"
-                    src={homeBackground}
-                    alt="Modern Tech"
-                    className="w-full h-auto object-cover scale-[1.02] mix-blend-multiply bg-transparent"
-                  />
+                <img
+                  fetchPriority="high"
+                  decoding="async"
+                  src={homeBackground}
+                  alt="Modern Tech"
+                  className="w-full h-auto object-cover scale-[1.02] mix-blend-multiply bg-transparent"
+                />
               </div>
             </div>
           </div>

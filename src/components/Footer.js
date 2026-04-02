@@ -104,7 +104,7 @@ const Footer = () => {
             <h4 className="text-white text-xl font-black mb-8 tracking-tight uppercase text-xs text-blue-500 opacity-0 hidden md:block">
               More
             </h4>
-            <ul className="space-y-4 text-gray-400 mt-0 md:mt-14">
+            <ul className="space-y-4 text-gray-400">
               {footerServicesRow2.map((link, index) => (
                 <li key={index}>
                   <a href={link.href} className="hover:text-white hover:translate-x-2 inline-block transition-all duration-300">

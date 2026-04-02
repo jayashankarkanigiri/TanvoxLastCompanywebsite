@@ -37,7 +37,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Services = () => {
   const navigate = useNavigate();
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedCategory] = useState('all');
   const heroRef = useRef(null);
   const titleRef = useRef(null);
   const textRef = useRef(null);
@@ -255,7 +255,7 @@ const Services = () => {
   return (
     <div className="min-h-screen bg-[#f8fafc] text-gray-900 overflow-hidden">
       {/* Hero Section */}
-      <section ref={heroRef} className="relative min-h-[90vh] flex items-center pt-24 pb-12 overflow-hidden">
+      <section ref={heroRef} className="relative min-h-[90vh] flex items-center pt-32  md:pt-40 pb-12 overflow-hidden">
         {/* Background Effects */}
         <div className="bg-mesh opacity-10"></div>
         <div className="grid-bg absolute inset-0 opacity-50"></div>

@@ -12,17 +12,85 @@ const Contact = () => {
   const [formData, setFormData] = useState({
     name: '', email: '', phone: '', company: '', message: ''
   });
+  const [errors, setErrors] = useState({});
   const [formStatus, setFormStatus] = useState('');
+
   const heroRef = useRef(null);
   const titleRef = useRef(null);
   const textRef = useRef(null);
   const imageRef = useRef(null);
-
   const infoRef = useRef(null);
   const formRef = useRef(null);
   const faqRef = useRef(null);
 
   const location = useLocation();
+
+  // --- Granular Validation Logic ---
+  const validateField = (name, value) => {
+    let errorMsg = '';
+
+    if (name === 'name') {
+      if (value.trim().length > 0 && value.trim().length < 3) {
+        errorMsg = "Name must be at least 3 characters";
+      } else if (value.trim().length > 30) {
+        errorMsg = "Name cannot exceed 30 characters";
+      }
+    }
+
+    if (name === 'email') {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (value.length > 0) {
+        if (!value.includes('@')) {
+          errorMsg = " Missing '@'";
+        } else if (/\s/.test(value)) {
+          errorMsg = "Invalid email";
+        } else if (/\.\./.test(value)) {
+          errorMsg = "Invalid email";
+        } else if (!emailRegex.test(value)) {
+          errorMsg = "Invalid email";
+        }
+      }
+    }
+
+    if (name === 'phone') {
+      if (value.length > 0) {
+        if (!/^[6-9]/.test(value)) {
+          errorMsg = "Number must start with 6, 7, 8, or 9";
+        } else if (value.length !== 10) {
+          errorMsg = "Mobile number must be 10 digits";
+        }
+      }
+    }
+
+    setErrors(prev => ({ ...prev, [name]: errorMsg }));
+  };
+
+  const handleBlur = (e) => {
+    const { name, value } = e.target;
+    validateField(name, value);
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    let finalValue = value;
+
+    if (name === 'name') {
+      finalValue = value.replace(/[^A-Za-z\s]/g, '');
+    } else if (name === 'email') {
+      finalValue = value.replace(/\s/g, '');
+    } else if (name === 'phone') {
+      const onlyNums = value.replace(/[^0-9]/g, '');
+      if (onlyNums.length === 1 && /^[0-5]/.test(onlyNums)) return;
+      if (onlyNums.length > 10) return;
+      finalValue = onlyNums;
+    }
+
+    setFormData(prev => ({ ...prev, [name]: finalValue }));
+
+    if (errors[name]) {
+      setErrors(prev => ({ ...prev, [name]: '' }));
+    }
+  };
 
   useEffect(() => {
     if (location.hash === '#proposal') {
@@ -40,78 +108,28 @@ const Contact = () => {
   useEffect(() => {
     const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
 
-    // Hero Entrance
-    tl.fromTo(titleRef.current,
-      { opacity: 0, y: 80 },
-      { opacity: 1, y: 0, duration: 1.2, delay: 0.2 }
-    )
-      .fromTo(textRef.current,
-        { opacity: 0, y: 40 },
-        { opacity: 1, y: 0, duration: 1 },
-        "-=0.8"
-      )
-      .fromTo(imageRef.current,
-        { opacity: 0, scale: 0.9, x: -200 },
-        { opacity: 1, scale: 1, x: 0, duration: 1.8, ease: 'power3.out' },
-        "-=1.2"
-      );
+    tl.fromTo(titleRef.current, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 1.2, delay: 0.2 })
+      .fromTo(textRef.current, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1 }, "-=0.8")
+      .fromTo(imageRef.current, { opacity: 0, scale: 0.9, x: -200 }, { opacity: 1, scale: 1, x: 0, duration: 1.8 }, "-=1.2");
 
-    // Subtle floating animation for image
-    gsap.to(imageRef.current, {
-      y: 15,
-      duration: 4,
-      repeat: -1,
-      yoyo: true,
-      ease: "sine.inOut"
+    gsap.to(imageRef.current, { y: 15, duration: 4, repeat: -1, yoyo: true, ease: "sine.inOut" });
+
+    const infoCards = infoRef.current.querySelectorAll('.bg-white');
+    gsap.fromTo(infoCards, { opacity: 0, y: 40, x: -30 }, {
+      opacity: 1, y: 0, x: 0, duration: 0.8, stagger: 0.2,
+      scrollTrigger: { trigger: infoRef.current, start: "top 85%", toggleActions: "play none none none" }
     });
 
-    // --- ScrollTrigger Animations ---
+    gsap.fromTo(formRef.current, { opacity: 0, scale: 0.95, y: 50 }, {
+      opacity: 1, scale: 1, y: 0, duration: 1.2,
+      scrollTrigger: { trigger: formRef.current, start: "top 80%", toggleActions: "play none none none" }
+    });
 
-    // Info Cards Reveal
-    const infoCards = infoRef.current.querySelectorAll('.bg-white');
-    gsap.fromTo(infoCards,
-      { opacity: 0, y: 40, x: -30 },
-      {
-        opacity: 1, y: 0, x: 0,
-        duration: 0.8,
-        stagger: 0.2,
-        scrollTrigger: {
-          trigger: infoRef.current,
-          start: "top 85%",
-          toggleActions: "play none none none"
-        }
-      }
-    );
-
-    // Form Reveal
-    gsap.fromTo(formRef.current,
-      { opacity: 0, scale: 0.95, y: 50 },
-      {
-        opacity: 1, scale: 1, y: 0,
-        duration: 1.2,
-        scrollTrigger: {
-          trigger: formRef.current,
-          start: "top 80%",
-          toggleActions: "play none none none"
-        }
-      }
-    );
-
-    // FAQ Items Reveal
     const faqs = faqRef.current.querySelectorAll('.bg-white');
-    gsap.fromTo(faqs,
-      { opacity: 0, x: 50 },
-      {
-        opacity: 1, x: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        scrollTrigger: {
-          trigger: faqRef.current,
-          start: "top 85%",
-          toggleActions: "play reverse play reverse"
-        }
-      }
-    );
+    gsap.fromTo(faqs, { opacity: 0, x: 50 }, {
+      opacity: 1, x: 0, duration: 0.8, stagger: 0.1,
+      scrollTrigger: { trigger: faqRef.current, start: "top 85%", toggleActions: "play reverse play reverse" }
+    });
 
     return () => {
       tl.kill();
@@ -119,63 +137,37 @@ const Contact = () => {
     };
   }, []);
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  // const handleSubmit = (e) => {
-  //   e.preventDefault();
-  //   console.log('Form data to send:', formData);
-  //   setFormStatus('Message sent successfully! We will get back to you soon.');
-  //   setFormData({ name: '', email: '', phone: '', company: '', message: '' });
-  //   setTimeout(() => setFormStatus(''), 6000);
-  // };
-
-
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    Object.keys(formData).forEach(key => validateField(key, formData[key]));
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (formData.name.length < 3 || !emailRegex.test(formData.email) || formData.phone.length !== 10) {
+      setFormStatus("Please provide valid information in all required fields.");
+      return;
+    }
 
     setFormStatus("Sending...");
-
-    emailjs.send(
-      "service_1vew3sn",        // ✅ NEW
-      "template_qyol5qf",       // ✅ NEW
-      {
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        company: formData.company,
-        message: formData.message,
-      },
-      "KXOyuHwCtgrumF6aj"       // ✅ NEW
-    )
+    emailjs.send("service_1vew3sn", "template_qyol5qf", formData, "KXOyuHwCtgrumF6aj")
       .then(() => {
-        setFormStatus("Message sent successfully!");
-        setFormData({
-          name: '',
-          email: '',
-          phone: '',
-          company: '',
-          message: ''
-        });
-        setTimeout(() => setFormStatus(''), 4000);
+        setFormStatus("success");
+        setFormData({ name: '', email: '', phone: '', company: '', message: '' });
+        setErrors({});
       })
-      .catch((error) => {
-        console.error("EmailJS Error:", error);
+      .catch(() => {
         setFormStatus("Failed to send message.");
         setTimeout(() => setFormStatus(''), 4000);
       });
   };
 
   const office = {
-    city: "Hyderabad",
     address: "3rd Floor JQ Chambers, 4-50/5, Gachibowli - Miyapur Rd, Hyderabad, Telangana",
     phone: "+91 9676507387",
     email: "info@tanvox.in"
   };
 
-  const faqs = [
+  const faqData = [
     { question: "What services do you offer?", answer: "Custom software development, mobile apps, web development, cloud solutions, UI/UX design, and DevOps." },
     { question: "How long does a project take?", answer: "Simple apps take 4-8 weeks, while complex enterprise solutions can take 4-8 months." },
     { question: "Do you provide ongoing support?", answer: "Absolutely. We offer comprehensive maintenance and 24/7 technical support packages." },
@@ -286,91 +278,86 @@ const Contact = () => {
               </div>
             </div>
 
-            {/* 2. Send Us A Message Form */}
+            {/* FORM SECTION */}
             <div ref={formRef} id="proposal" className="w-full relative h-full">
-                <div className="bg-white shadow-[0_10px_40px_rgba(0,0,0,0.3)] p-8 lg:p-10 rounded-[32px] border border-gray-100 relative h-full flex flex-col justify-center">
-                  <h2 className="text-3xl font-black mb-8 tracking-tight text-gray-900">Send Us a <span className="text-gradient">Message</span></h2>
 
-                  {formStatus && (
-                    <div className="bg-blue-900/30 border border-blue-800 text-blue-400 p-4 rounded-xl mb-8 animate-pulse text-sm font-bold">
-                      {formStatus}
-                    </div>
-                  )}
+
+              {formStatus === 'success' ? (
+                <div className="bg-white p-12 rounded-[32px] text-center flex flex-col items-center justify-center min-h-[400px] border border-gray-100">
+                  <div className="w-full bg-[#031d17] border border-[#0f5b4a] p-6 rounded-2xl text-center shadow-xl mb-8">
+                     <span className="text-[#00d981] font-black text-2xl tracking-widest uppercase block">Successfully Submitted</span>
+                  </div>
+                  <p className="text-gray-600 font-medium mb-10 max-w-md mx-auto italic">
+                    "We've received your message and our team will get back to you within 24 hours."
+                  </p>
+                  <button 
+                    onClick={() => setFormStatus('')} 
+                    className="px-10 py-5 bg-blue-600 text-white font-black rounded-2xl hover:bg-black transition-all shadow-lg active:scale-95 transition-all duration-300 transform"
+                  >
+                    Send Another Message
+                  </button>
+                </div>
+              ) : (
+                <div className="bg-white shadow-[0_10px_40px_rgba(0,0,0,0.3)] p-8 lg:p-10 rounded-[32px] border border-gray-100 relative h-full transition-all duration-700">
+                  <h2 className="text-3xl font-black mb-8 tracking-tight">Send Us a <span className="text-gradient">Message</span></h2>
+                  {formStatus && formStatus !== 'success' && <div className="p-4 rounded-xl mb-8 font-bold text-sm bg-red-100 text-red-700">{formStatus}</div>}
 
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-1">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-gray-600 ml-4">Full Name *</label>
-                        <input
-                          required name="name" value={formData.name} onChange={handleChange} minLength="2" maxLength="30" pattern="^[A-Za-z]+( [A-Za-z]+)*$" title="Name must be 2-30 characters, contain only letters, and have no multiple spaces"
-                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-500 focus:bg-white transition-all text-gray-900"
-                        />
+                        <label className="text-xs md:text-[14px] font-black uppercase tracking-widest text-black ml-4">Full Name *</label>
+                        <input name="name" value={formData.name} onChange={handleChange} onBlur={handleBlur} required className="w-full bg-gray-50 border border-gray-400 rounded-2xl px-5 py-4 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition" />
+                        {errors.name && <p className="text-red-500 text-xs mt-1 font-bold ml-4">{errors.name}</p>}
                       </div>
                       <div className="space-y-1">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-gray-600 ml-4">Email Address *</label>
-                        <input
-                          required type="email" name="email" value={formData.email} onChange={handleChange} pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$" title="Valid email format required (e.g., name@domain.com) without spaces"
-                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-500 focus:bg-white transition-all text-gray-900"
+                        <label className="text-xs md:text-[14px] font-black uppercase tracking-widest text-black ml-4">Email Address *</label>
+                        <input name="email" value={formData.email} onChange={handleChange} onBlur={handleBlur} required className={`w-full bg-gray-50 border rounded-2xl px-5 py-4 outline-none transition 
+  ${errors.email ? 'border-red-500 bg-red-50' : 'border-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100'}`}
                         />
                       </div>
                     </div>
-
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-1">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-gray-600 ml-4">Mobile Number *</label>
-                        <input
-                          required name="phone" type="tel" value={formData.phone} onChange={handleChange} minLength="10" maxLength="10" pattern="^[6-9]\d{9}$" title="Mobile number must be exactly 10 digits starting with 6, 7, 8, or 9 (no spaces or special chars)"
-                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-500 focus:bg-white transition-all text-gray-900"
-                        />
+                        <label className="text-xs md:text-[14px] font-black uppercase tracking-widest text-black ml-4">Mobile Number *</label>
+                        <input name="phone" value={formData.phone} onChange={handleChange} onBlur={handleBlur} required className={`w-full bg-gray-50 border rounded-2xl px-5 py-4 outline-none transition 
+  ${errors.phone ? 'border-red-500 bg-red-50' : 'border-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100'}`} />
+                        {errors.phone && <p className="text-red-500 text-xs mt-1 font-bold ml-4">{errors.phone}</p>}
                       </div>
                       <div className="space-y-1">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-gray-600 ml-4">Company</label>
-                        <input
-                          name="company" value={formData.company} onChange={handleChange}
-                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-500 focus:bg-white transition-all text-gray-900"
+                        <label className="text-xs md:text-[14px] font-black uppercase tracking-widest text-black ml-4">Company</label>
+                        <input name="company" value={formData.company} onChange={handleChange} onBlur={handleBlur} className="w-full bg-gray-50 border border-gray-400 rounded-2xl px-5 py-4 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition"
                         />
                       </div>
                     </div>
-
                     <div className="space-y-1">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-gray-600 ml-4">Project Details *</label>
-                      <textarea
-                        required name="message" value={formData.message} onChange={handleChange} rows="4"
-                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-500 focus:bg-white transition-all resize-none text-gray-900"
-                      />
+                      <label className="text-xs md:text-[14px] font-black uppercase tracking-widest text-black ml-4">Project Details *</label>
+                      <textarea name="message" value={formData.message} onChange={handleChange} onBlur={handleBlur} required rows="4" className="w-full bg-gray-50 border border-gray-400 rounded-2xl px-5 py-4 focus:border-blue-600 outline-none resize-none transition" />
                     </div>
-
-                    <button
-                      type="submit"
-                      className="w-full py-4 bg-blue-600 text-white font-black text-lg rounded-xl hover:bg-blue-500 transition-all shadow-[0_0_30px_rgba(37,99,235,0.2)] hover:scale-[1.02] active:scale-95"
-                    >
-                      Send Proposal
-                    </button>
+                    <button type="submit" className="w-full py-5 bg-blue-600 text-white font-black text-xl rounded-2xl hover:bg-blue-700 shadow-xl transition-all active:scale-95">Send Proposal</button>
                   </form>
                 </div>
-              </div>
-            </div>
-          </section>
+              )}
 
-        {/* FAQ Section */}
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ SECTION */}
         <section ref={faqRef} className="py-16 bg-[#f8fafc] border-t border-gray-100">
           <div className="container mx-auto px-6">
-            <div className="text-center mb-24">
-              <h2 className="text-3xl md:text-5xl font-black mb-4 text-gray-900">Common <span className="text-gradient">Queries</span></h2>
-              <p className="text-gray-600">Find quick answers to your project concerns.</p>
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-5xl font-black mb-4">Common <span className="text-gradient">Queries</span></h2>
             </div>
-
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-              {faqs.map((faq, index) => (
-                <div key={index} className="bg-white shadow-[0_10px_40px_rgba(0,0,0,0.3)] p-10 rounded-[32px] border border-gray-100 hover:border-blue-500/50 transition-all cursor-default group hover:-translate-y-1">
-                  <h3 className="text-xl font-bold mb-4 text-blue-600 tracking-tight uppercase text-xs">Q: {faq.question}</h3>
-                  <p className="text-gray-600 leading-relaxed text-sm">A: {faq.answer}</p>
+              {faqData.map((faq, index) => (
+                <div key={index} className="bg-white shadow-[0_10px_40px_rgba(0,0,0,0.3)] p-10 rounded-[32px] border border-gray-100 group hover:-translate-y-1 transition-all">
+                  <h3 className="text-xl font-bold mb-4 text-blue-600 uppercase text-xs">Q: {faq.question}</h3>
+                  <p className="text-gray-600 text-sm">A: {faq.answer}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
-
       </div>
     </div>
   );

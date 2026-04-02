@@ -8,6 +8,95 @@ const Apply = () => {
   const navigate = useNavigate();
   const [formStatus, setFormStatus] = useState("idle");
 
+  // --- FORM STATE ---
+  const [formData, setFormData] = useState({
+    fullName: '',
+    email: '',
+    phone: '',
+    linkedin: '',
+    portfolio: '',
+    passedOutYear: '',
+    experienceType: '',
+    resume: '',
+    coverLetter: ''
+  });
+
+  const [errors, setErrors] = useState({});
+
+  // --- VALIDATION HANDLER ---
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    let finalValue = value;
+
+    // Typing restriction: Full Name (Alphabets and spaces only)
+    if (name === 'fullName') {
+      finalValue = value.replace(/[^A-Za-z\s]/g, '');
+    }
+
+    // Typing restriction: Mobile (Starts with 6-9, digits only, max 10)
+    if (name === 'phone') {
+      const digitsOnly = value.replace(/\D/g, '');
+      if (digitsOnly.length > 0 && !/^[6-9]/.test(digitsOnly)) {
+        finalValue = '';
+      } else {
+        finalValue = digitsOnly.slice(0, 10);
+      }
+    }
+
+    // Typing restriction: Year (4 digits max)
+    if (name === 'passedOutYear') {
+      finalValue = value.replace(/\D/g, '').slice(0, 4);
+    }
+
+    setFormData(prev => ({ ...prev, [name]: finalValue }));
+
+    // Clear error on change
+    if (errors[name]) {
+      setErrors(prev => ({ ...prev, [name]: '' }));
+    }
+  };
+
+  const handleBlur = (e) => {
+    const { name, value } = e.target;
+    let errorMsg = '';
+
+    // --- NAME VALIDATION ---
+    if (name === 'fullName') {
+      if (value.trim().length > 0 && value.trim().length < 3) {
+        errorMsg = "Name must be at least 3 characters";
+      } else if (value.trim().length > 30) {
+        errorMsg = "Name cannot exceed 30 characters";
+      }
+    }
+
+    // --- EMAIL VALIDATION ---
+    if (name === 'email') {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (value.length > 0) {
+        if (!value.includes('@')) {
+          errorMsg = "Missing '@'";
+        } else if (/\s/.test(value)) {
+          errorMsg = "Invalid email: No spaces allowed";
+        } else if (/\.\./.test(value)) {
+          errorMsg = "Invalid email format";
+        } else if (!emailRegex.test(value)) {
+          errorMsg = "Invalid email address";
+        }
+      }
+    }
+
+    // --- MOBILE & YEAR VALIDATION ---
+    if (name === 'phone' && value.length > 0 && value.length !== 10) {
+      errorMsg = "Must be exactly 10 digits";
+    }
+
+    if (name === 'passedOutYear' && value.length > 0 && value.length < 4) {
+      errorMsg = "Invalid year format (YYYY)";
+    }
+
+    setErrors(prev => ({ ...prev, [name]: errorMsg }));
+  };
+
   // Format the job title based on the URL parameter
   const jobTitle = id && id !== 'general'
     ? id.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
@@ -25,28 +114,38 @@ const Apply = () => {
     window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
   }, []);
 
-  // const handleApplicationSubmit = (e) => {
-  //   e.preventDefault();
-  //   setFormStatus("submitting");
-  //   setTimeout(() => setFormStatus("success"), 2000);
-  // };
+  useEffect(() => {
+    let timer;
+    if (formStatus === 'success') {
+      // Automatic redirect after 5 seconds
+      timer = setTimeout(() => {
+        navigate('/careers');
+      }, 5000);
+    }
+    return () => clearTimeout(timer);
+  }, [formStatus, navigate]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+  }, []);
 
   const handleApplicationSubmit = async (e) => {
     e.preventDefault();
+
+    // Final Validation Check
+    const hasErrors = Object.values(errors).some(msg => msg !== '');
+    const requiredFields = ['fullName', 'email', 'phone', 'passedOutYear', 'experienceType', 'resume'];
+    const isFormIncomplete = requiredFields.some(field => !formData[field]);
+
+    if (hasErrors || isFormIncomplete) {
+      alert("Please ensure all required fields are filled correctly.");
+      return;
+    }
+
     setFormStatus("submitting");
 
-    const form = e.target.elements;
-
-    const formData = {
-      fullName: form.fullName.value,
-      email: form.email.value,
-      phone: form.phone.value,
-      linkedin: form.linkedin.value,
-      portfolio: form.portfolio.value,
-      passedOutYear: form.passedOutYear.value,
-      experienceType: form.experienceType.value,
-      resume: form.resume.value,
-      coverLetter: form.coverLetter.value,
+    const submissionData = {
+      ...formData,
       jobTitle: jobTitle
     };
 
@@ -55,7 +154,7 @@ const Apply = () => {
         "https://script.google.com/macros/s/AKfycbxLaEq_LBXnr0dZSNKdL5nyJ14ZEgQuw_NoF0lZXIISzOrnUwgyExS2fm5LT3Dj_U7d/exec",
         {
           method: "POST",
-          body: JSON.stringify(formData),
+          body: JSON.stringify(submissionData),
         }
       );
 
@@ -70,10 +169,6 @@ const Apply = () => {
     }
   };
 
-  // inside your existing handleApplicationSubmit function
-
-
-
   return (
     <div className="min-h-screen bg-[#f8fafc] pt-24 pb-16 relative overflow-hidden text-gray-900">
 
@@ -83,7 +178,7 @@ const Apply = () => {
       <div className="container mx-auto px-6 max-w-7xl relative z-10">
 
         {/* Back Button */}
-        <button onClick={() => navigate('/careers')} className="mb-6 flex items-center gap-2 text-gray-600 hover:text-blue-400 font-bold transition-colors group z-20 relative">
+        <button onClick={() => navigate('/careers')} className="mt-10 mb-8 flex items-center gap-2 text-gray-600 hover:text-blue-400 font-bold transition-colors group z-20 relative">
           <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm border border-gray-200 group-hover:scale-110 transition-transform">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
           </div>
@@ -132,85 +227,92 @@ const Apply = () => {
             </div>
           </div>
 
-          {/* Bottom Form Box */}
-          <div className="w-full apply-form-box bg-white rounded-[40px] shadow-[0_20px_60px_rgba(0,0,0,0.3)] overflow-hidden border border-gray-100 p-6 md:p-8 lg:p-10">
 
-            {formStatus === "success" ? (
-              <div className="flex flex-col items-center justify-center py-20 text-center animate-in fade-in slide-in-from-bottom-4 duration-500">
-                <div className="w-24 h-24 bg-green-900/30 rounded-full flex items-center justify-center text-green-400 mb-8 shadow-sm border border-green-800/50">
-                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          {/* Bottom Form Box */}
+          <div className="w-full apply-form-box bg-white rounded-[40px] shadow-[0_20px_60px_rgba(0,0,0,0.3)] overflow-hidden border border-gray-100 p-6 md:p-8 lg:p-10 transition-all duration-700">
+
+
+            {formStatus === 'success' ? (
+              <div className="p-8 md:p-12 text-center flex flex-col items-center justify-center min-h-[400px] animate-in fade-in zoom-in duration-700">
+                <div className="w-full bg-[#031d17] border border-[#0f5b4a] p-6 rounded-2xl text-center shadow-xl mb-8">
+                  <span className="text-[#00d981] font-black text-2xl tracking-widest uppercase block">Successfully Submitted</span>
                 </div>
-                {/* <h4 className="text-4xl font-black text-gray-900 mb-4 tracking-tight">Application Successfully Sent!</h4> */}
-                <h2 className="text-3xl font-bold text-green-400 mb-4">
-                  You have successfully applied.
-                </h2>
-                <p className="text-xl text-gray-600 max-w-lg mx-auto mb-12 leading-relaxed">Thank you for applying to Tanvox Technologies. Our recruitment team will review your profile and reach out to you shortly.</p>
-                <button
-                  onClick={() => navigate('/careers')}
-                  className="mx-auto px-10 py-5 bg-blue-600 text-white font-black text-lg rounded-2xl hover:bg-blue-500 transition-colors shadow-lg hover:shadow-blue-500/20 hover:-translate-y-1 active:scale-95 flex items-center gap-3"
-                >
-                  Return to Careers
-                </button>
+                <p className="text-gray-600 font-medium mb-10 max-w-md mx-auto italic text-lg">
+                  "Thank you for applying. Our recruiting team will review your application and get back to you soon."
+                </p>
+                <div className="flex flex-col gap-4 w-full max-w-xs mx-auto">
+                  <button
+                    onClick={() => navigate('/careers')}
+                    className="px-10 py-5 bg-blue-600 text-white font-black rounded-2xl hover:bg-black transition-all shadow-lg active:scale-95 duration-300 transform"
+                  >
+                    Go to Careers
+                  </button>
+                  <p className="text-gray-400 text-sm font-bold tracking-widest uppercase">Redirecting in 5s...</p>
+                </div>
               </div>
             ) : (
-              <form onSubmit={handleApplicationSubmit} className="space-y-5">
+              <form onSubmit={handleApplicationSubmit} className="space-y-5 text-left relative">
                 <h3 className="text-2xl font-black text-gray-900 mb-6 tracking-tight border-b border-gray-100 pb-4">Personal Information</h3>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2 text-left">
-                    <label className="text-sm font-bold text-gray-600 tracking-wide uppercase">Full Name <span className="text-blue-500">*</span></label>
-                    <input type="text" name="fullName" required minLength="2" maxLength="30" pattern="^[A-Za-z]+( [A-Za-z]+)*$" title="Name must be 2-30 characters, contain only letters, and have no multiple spaces" className="w-full px-6 py-4 bg-white border border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none font-medium text-gray-900" />
+                    <label className="text-xs md:text-[14px] font-black uppercase tracking-wide text-black ml-4">Full Name <span className="text-blue-500">*</span></label>
+                    <input type="text" name="fullName" value={formData.fullName} onChange={handleChange} onBlur={handleBlur} placeholder="" required className={`w-full px-6 py-4 bg-gray-50 border ${errors.fullName ? 'border-red-500' : 'border-gray-400'} rounded-2xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none font-medium text-gray-900`} />
+                    {errors.fullName && <span className="text-red-500 text-xs font-bold">{errors.fullName}</span>}
                   </div>
                   <div className="space-y-2 text-left">
-                    <label className="text-sm font-bold text-gray-600 tracking-wide uppercase">Email Address <span className="text-blue-500">*</span></label>
-                    <input type="email" name="email" required pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$" title="Valid email format required (e.g., name@domain.com) without spaces" className="w-full px-6 py-4 bg-white border border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none font-medium text-gray-900" />
+                    <label className="text-xs md:text-[14px] font-black uppercase tracking-wide text-black ml-4">Email Address <span className="text-blue-500">*</span></label>
+                    <input type="email" name="email" value={formData.email} onChange={handleChange} onBlur={handleBlur} placeholder="" required className={`w-full px-6 py-4 bg-gray-50 border ${errors.email ? 'border-red-500' : 'border-gray-400'} rounded-2xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none font-medium text-gray-900`} />
+                    {errors.email && <span className="text-red-500 text-xs font-bold">{errors.email}</span>}
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2 text-left">
-                    <label className="text-sm font-bold text-gray-600 tracking-wide uppercase">Mobile Number <span className="text-blue-500">*</span></label>
-                    <input type="tel" name="phone" required minLength="10" maxLength="10" pattern="^[6-9]\d{9}$" title="Mobile number must be exactly 10 digits starting with 6, 7, 8, or 9 (no spaces or special chars)" className="w-full px-6 py-4 bg-white border border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none font-medium text-gray-900" />
+                    <label className="text-xs md:text-[14px] font-black uppercase tracking-wide text-black ml-4">Mobile Number <span className="text-blue-500">*</span></label>
+                    <input type="tel" name="phone" value={formData.phone} onChange={handleChange} onBlur={handleBlur} placeholder="" required className={`w-full px-6 py-4 bg-gray-50 border ${errors.phone ? 'border-red-500' : 'border-gray-400'} rounded-2xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none font-medium text-gray-900`} />
+                    {errors.phone && <span className="text-red-500 text-xs font-bold">{errors.phone}</span>}
                   </div>
                   <div className="space-y-2 text-left">
-                    <label className="text-sm font-bold text-gray-600 tracking-wide uppercase">LinkedIn Profile URL</label>
-                    <input type="url" name="linkedin" className="w-full px-6 py-4 bg-white border border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none font-medium text-gray-900" />
+                    <label className="text-xs md:text-[14px] font-black uppercase tracking-wide text-black ml-4">LinkedIn Profile URL</label>
+                    <input type="url" name="linkedin" value={formData.linkedin} onChange={handleChange} placeholder="" className="w-full px-6 py-4 bg-gray-50 border border-gray-400 rounded-2xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none font-medium text-gray-900" />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
                   <div className="space-y-2 text-left">
-                    <label className="text-sm font-bold text-gray-600 tracking-wide uppercase">Portfolio Link (Optional)</label>
-                    <input type="url" name="portfolio" className="w-full px-6 py-4 bg-white border border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none font-medium text-gray-900" />
+                    <label className="text-xs md:text-[14px] font-black uppercase tracking-wide text-black ml-4">Portfolio Link (Optional)</label>
+                    <input type="url" name="portfolio" value={formData.portfolio} onChange={handleChange} placeholder="" className="w-full px-6 py-4 bg-gray-50 border border-gray-400 rounded-2xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none font-medium text-gray-900" />
                   </div>
                   <div className="space-y-2 text-left">
-                    <label className="text-sm font-bold text-gray-600 tracking-wide uppercase">Passed Out Year <span className="text-blue-500">*</span></label>
-                    <input type="text" name="passedOutYear" required className="w-full px-6 py-4 bg-white border border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none font-medium text-gray-900" pattern="^[0-9]{4}$" title="Please enter a valid 4-digit year format (e.g. 2023)" />
+                    <label className="text-xs md:text-[14px] font-black uppercase tracking-wide text-black ml-4">Passed Out Year <span className="text-blue-500">*</span></label>
+                    <input type="text" name="passedOutYear" value={formData.passedOutYear} onChange={handleChange} onBlur={handleBlur} placeholder="" required className={`w-full px-6 py-4 bg-gray-50 border ${errors.passedOutYear ? 'border-red-500' : 'border-gray-400'} rounded-2xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none font-medium text-gray-900`} />
+                    {errors.passedOutYear && <span className="text-red-500 text-xs font-bold">{errors.passedOutYear}</span>}
                   </div>
                 </div>
 
                 <div className="space-y-2 text-left pt-2 pb-2 border-b border-gray-100">
-                  <label className="text-sm font-bold text-gray-600 tracking-wide uppercase block mb-3">Experience Level <span className="text-blue-500">*</span></label>
+                  <label className="text-xs md:text-[14px] font-black uppercase tracking-wide text-black block mb-3 ml-4">Experience Level <span className="text-blue-500">*</span></label>
                   <div className="flex items-center gap-8">
                     <label className="flex items-center gap-3 cursor-pointer group">
-                      <input type="radio" name="experienceType" value="Fresher" required className="w-5 h-5 text-blue-500 bg-white border-gray-200 focus:ring-blue-500/50" />
+                      <input type="radio" name="experienceType" value="Fresher" checked={formData.experienceType === 'Fresher'} onChange={handleChange} required className="w-5 h-5 text-blue-500 bg-white border-gray-200 focus:ring-blue-500/50" />
                       <span className="text-gray-700 font-bold group-hover:text-blue-400 transition-colors">Fresher</span>
                     </label>
                     <label className="flex items-center gap-3 cursor-pointer group">
-                      <input type="radio" name="experienceType" value="Experienced" required className="w-5 h-5 text-blue-500 bg-white border-gray-200 focus:ring-blue-500/50" />
+                      <input type="radio" name="experienceType" value="Experienced" checked={formData.experienceType === 'Experienced'} onChange={handleChange} required className="w-5 h-5 text-blue-500 bg-white border-gray-200 focus:ring-blue-500/50" />
                       <span className="text-gray-700 font-bold group-hover:text-blue-400 transition-colors">Experienced</span>
                     </label>
                   </div>
                 </div>
 
                 <div className="space-y-2 text-left pt-4">
-                  <label className="text-sm font-bold text-gray-600 tracking-wide uppercase">Resume/CV Drive Link <span className="text-blue-500">*</span></label>
-                  <input type="url" name="resume" required className="w-full px-6 py-4 bg-white border border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none font-medium text-gray-900" />
+                  <label className="text-xs md:text-[14px] font-black uppercase tracking-wide text-black ml-4">Resume/CV Drive Link <span className="text-blue-500">*</span></label>
+                  <input type="url" name="resume" value={formData.resume} onChange={handleChange} placeholder="" required className="w-full px-6 py-4 bg-gray-50 border border-gray-400 rounded-2xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none font-medium text-gray-900" />
                 </div>
 
                 <div className="space-y-2 text-left pt-4 border-b border-gray-100 pb-4">
-                  <label className="text-sm font-bold text-gray-600 tracking-wide uppercase">Cover Letter Drive Link (Optional)</label>
-                  <input type="url" name="coverLetter" className="w-full px-6 py-4 bg-white border border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none font-medium text-gray-900" />
+                  <label className="text-xs md:text-[14px] font-black uppercase tracking-wide text-black ml-4">Cover Letter Drive Link (Optional)</label>
+                  <input type="url" name="coverLetter" value={formData.coverLetter} onChange={handleChange} placeholder="" className="w-full px-6 py-4 bg-gray-50 border border-gray-400 rounded-2xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none font-medium text-gray-900" />
                 </div>
 
                 <div className="pt-4">
@@ -221,11 +323,11 @@ const Apply = () => {
                   >
                     {formStatus === "submitting" ? (
                       <>
-                        <svg className="animate-spin h-6 w-6 text-gray-900" fill="none" viewBox="0 0 24 24">
+                        <svg className="animate-spin h-6 w-6 text-white" fill="none" viewBox="0 0 24 24">
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                         </svg>
-                        Transmitting Application...
+                        Transmitting...
                       </>
                     ) : (
                       <>
@@ -235,13 +337,12 @@ const Apply = () => {
                     )}
                   </button>
                 </div>
-
               </form>
             )}
-
           </div>
         </div>
       </div>
+
     </div>
   );
 };
