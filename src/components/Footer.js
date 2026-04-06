@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, {useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -58,6 +58,7 @@ const Footer = () => {
             <img
               src={logo}
               alt="Tanvox Tech Logo"
+              
               className="h-14 mb-8 object-contain rounded-2xl p-2.5 bg-white hover:scale-105 transition-transform duration-500 hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] shadow-2xl cursor-pointer"
               onClick={() => navigate('/')}
             />
@@ -73,6 +74,8 @@ const Footer = () => {
                 <a
                   key={index}
                   href={social.href}
+                  target="_blank"
+rel="noopener noreferrer"
                   aria-label={social.name}
                   className="w-12 h-12 border border-gray-200 rounded-full flex items-center justify-center text-gray-500 hover:text-blue-600 hover:border-blue-300 transition-colors"
                 >

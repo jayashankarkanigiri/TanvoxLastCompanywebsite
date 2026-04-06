@@ -189,12 +189,12 @@ const Home = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Text Content */}
             <div className="max-w-2xl order-1 lg:order-2">
-              <h1 ref={titleRef} className="text-3xl md:text-5xl font-black mb-6 leading-[1.1] tracking-tighter">
+              <h1 ref={titleRef} className="text-3xl md:text-5xl font-black mb-8 leading-[1.1] tracking-tighter">
                 Innovating <br />
                 <span className="text-gradient">The Future.</span>
               </h1>
 
-              <p ref={textRef} className="text-xl text-gray-600 mb-10 leading-relaxed max-w-xl">
+              <p ref={textRef} className="text-xl text-gray-600 mb-10 leading-relaxed">
                 We bridge the gap between complex challenges and elegant software solutions.
                 Powering your business with scalable, secure, and modern digital architectures.
                 Our expert engineers craft bespoke web, mobile, and enterprise platforms that drive innovation, accelerate growth, and deliver flawless user experiences at a global scale.

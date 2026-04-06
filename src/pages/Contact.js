@@ -198,7 +198,7 @@ const Contact = () => {
                 <span className="text-gradient">Touch</span>
               </h1>
 
-              <p ref={textRef} className="text-xl md:text-2xl text-gray-600 leading-relaxed max-w-lg mb-10">
+              <p ref={textRef} className="text-xl md:text-2xl text-gray-600 leading-relaxed mb-10">
                 Ready to start your next project? Contact us today.
                 We're here to help you turn your ideas into reality.
                 Whether you have a question, a project in mind, or need expert guidance,
@@ -285,9 +285,15 @@ const Contact = () => {
 
               {formStatus === 'success' ? (
                 <div className="bg-white p-12 rounded-[32px] text-center flex flex-col items-center justify-center min-h-[400px] border border-gray-100">
-                  <div className="w-full bg-[#031d17] border border-[#0f5b4a] p-6 rounded-2xl text-center shadow-xl mb-8">
+                  {/* <div className="w-full bg-[#031d17] border border-[#0f5b4a] p-6 rounded-2xl text-center shadow-xl mb-8">
                     <span className="text-[#00d981] font-black text-2xl tracking-widest uppercase block">Successfully Submitted</span>
-                  </div>
+                  </div> */}
+
+                  <div className="text-center mb-8">
+  <span className="text-[#00d981] font-black text-2xl tracking-widest uppercase block">
+    Successfully Submitted
+  </span>
+</div>
                   <p className="text-gray-600 font-medium mb-10 max-w-md mx-auto italic">
                     "We've received your message and our team will get back to you within 24 hours."
                   </p>

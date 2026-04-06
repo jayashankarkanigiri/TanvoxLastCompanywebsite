@@ -232,7 +232,7 @@ const Careers = () => {
 
             {/* Text Content */}
             <div className="max-w-2xl order-1 lg:order-2">
-              <h1 ref={titleRef} className="text-2xl md:text-4xl font-black mb-6 leading-[1.1] tracking-tighter">
+              <h1 ref={titleRef} className="text-3xl md:text-5xl font-black mb-6 leading-[1.1] tracking-tighter">
                 Join Our <br />
                 <span className="text-gradient">Team</span>
               </h1>

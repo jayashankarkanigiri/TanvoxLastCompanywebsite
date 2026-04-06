@@ -140,7 +140,7 @@ const Apply = () => {
 
     try {
       const res = await fetch(
-        "https://script.google.com/macros/s/AKfycbxLaEq_LBXnr0dZSNKdL5nyJ14ZEgQuw_NoF0lZXIISzOrnUwgyExS2fm5LT3Dj_U7d/exec",
+        "https://script.google.com/macros/s/AKfycbxVQScRto59V-1dYbyc_cAVeSnoLs8jj3DQ462mCsZLfwQ8LExg74tMmXU-U3FIzjY/exec",
         {
           method: "POST",
           body: JSON.stringify(submissionData),
@@ -158,7 +158,38 @@ const Apply = () => {
     }
   };
 
-  return (
+
+  useEffect(() => {
+  if (formStatus === "success") {
+    const timer = setTimeout(() => {
+      // setFormStatus("idle");
+
+      // Reset form
+      setFormData({
+        fullName: '',
+        email: '',
+        phone: '',
+        linkedin: '',
+        portfolio: '',
+        passedOutYear: '',
+        experienceType: '',
+        resume: '',
+        coverLetter: ''
+      });
+
+      setErrors({});
+      setFormStatus("idle");
+          navigate('/careers');
+
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }
+}, [formStatus, navigate]);
+  
+
+
+return (
     <div className="min-h-screen bg-[#f8fafc] pt-24 pb-16 relative overflow-hidden text-gray-900">
 
       {/* Subtle Background Elements */}
@@ -222,34 +253,18 @@ const Apply = () => {
 
 
             {formStatus === 'success' ? (
-              <div className="p-8 md:p-12 text-center flex flex-col items-center justify-center min-h-[400px] border border-gray-100">
-                <div className="w-full bg-[#031d17] border border-[#0f5b4a] p-6 rounded-2xl text-center shadow-xl mb-8">
-                  <span className="text-[#00d981] font-black text-2xl tracking-widest uppercase block">Successfully Submitted</span>
-                </div>
-                <p className="text-gray-600 font-medium mb-10 max-w-md mx-auto italic text-lg">
-                  "Thank you for applying. Our recruiting team will review your application and get back to you soon."
-                </p>
-                <button
-                  onClick={() => {
-                    setFormStatus('idle');
-                    setFormData({
-                      fullName: '',
-                      email: '',
-                      phone: '',
-                      linkedin: '',
-                      portfolio: '',
-                      passedOutYear: '',
-                      experienceType: '',
-                      resume: '',
-                      coverLetter: ''
-                    });
-                    setErrors({});
-                  }}
-                  className="px-10 py-5 bg-blue-600 text-white font-black rounded-2xl hover:bg-black transition-all shadow-lg active:scale-95 duration-300 transform"
-                >
-                  Submit Another Application
-                </button>
-              </div>
+              // <div className="p-8 md:p-12 text-center flex flex-col items-center justify-center min-h-[400px] border border-gray-100">
+              //   {/* <div className="w-full  text-blue-600 p-6 rounded-2xl text-center shadow-xl mb-8"> */}
+              //     <span className=" text-blue-600 font-black text-2xl tracking-widest uppercase block">Successfully Submitted</span>
+                
+              // </div>
+
+
+                 <div className="mt-6 w-fit mx-auto bg-white border border-gray-200 px-8 py-4 rounded-xl shadow-md text-center">
+      <p className="text-green-600 font-semibold text-lg">
+         Your application has been successfully submitted
+      </p>
+    </div>
             ) : (
               <form onSubmit={handleApplicationSubmit} className="space-y-5 text-left relative">
                 <h3 className="text-2xl font-black text-gray-900 mb-6 tracking-tight border-b border-gray-100 pb-4">Personal Information</h3>
@@ -315,13 +330,15 @@ const Apply = () => {
                   <input type="url" name="coverLetter" value={formData.coverLetter} onChange={handleChange} placeholder="" className="w-full px-6 py-4 bg-gray-50 border border-gray-400 rounded-2xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none font-medium text-gray-900" />
                 </div>
 
-                <div className="pt-4">
+                {/* <div className="pt-4 flex flex-col items-center">
                   <button
                     type="submit"
                     disabled={formStatus === "submitting"}
-                    className="w-full py-6 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-black text-xl rounded-2xl hover:shadow-[0_20px_40px_rgba(79,70,229,0.3)] transition-all flex items-center justify-center gap-3 active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
-                  >
-                    {formStatus === "submitting" ? (
+                    // className="w-full py-6 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-black text-xl rounded-2xl hover:shadow-[0_20px_40px_rgba(79,70,229,0.3)] transition-all flex items-center justify-center gap-3 active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
+                        className="w-fit mx-auto px-12 py-4 text-white font-bold text-lg rounded-2xl transition-all flex items-center justify-center gap-2 active:scale-95 disabled:opacity-70"
+
+                  > */}
+                    {/* {formStatus === "submitting" ? (
                       <>
                         <svg className="animate-spin h-6 w-6 text-white" fill="none" viewBox="0 0 24 24">
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
@@ -334,9 +351,49 @@ const Apply = () => {
                         Submit Application
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                       </>
-                    )}
-                  </button>
-                </div>
+                    )} */}
+
+<div className="pt-4 flex flex-col items-center">
+
+  <button
+    type="submit"
+    disabled={formStatus === "submitting"}
+    // className="w-fit mx-auto px-12 py-4 text-blue font-bold text-lg rounded-2xl transition-all flex items-center justify-center gap-2 active:scale-95 disabled:opacity-70"
+  className="w-full py-6 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-black text-xl rounded-2xl hover:shadow-[0_20px_40px_rgba(79,70,229,0.3)] transition-all flex items-center justify-center gap-3 active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
+
+  >
+    {formStatus === "submitting" ? "Submitting..." : "Submit Application"}
+
+    {/* ✅ Arrow icon */}
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+      <polyline points="12 5 19 12 12 19"></polyline>
+    </svg>
+  </button>
+
+  {/* ✅ Success Message (White Card) */}
+  {formStatus === "success" && (
+    <div className="mt-6 w-fit mx-auto bg-white border border-gray-200 px-8 py-4 rounded-xl shadow-md text-center">
+      <p className="text-green-600 font-semibold text-lg">
+        ✅ Your application has been successfully submitted
+      </p>
+    </div>
+  )}
+
+</div>
+
+
+                  {/* </button> */}
+                {/* </div> */}
               </form>
             )}
           </div>
@@ -348,3 +405,5 @@ const Apply = () => {
 };
 
 export default Apply;
+
+

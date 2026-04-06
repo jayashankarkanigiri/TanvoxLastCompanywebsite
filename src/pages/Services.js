@@ -31,6 +31,7 @@ import typescriptImg from '../assets/typescript_fixed.png';
 import graphqlImg from '../assets/graphql_fixed.png';
 import angularImg from '../assets/angular_fixed.png';
 import vueImg from '../assets/vue_fixed.png';
+import KubernetesImg from '../assets/kubernetes_fixed.png'
 import '../index.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -246,7 +247,7 @@ const Services = () => {
     { name: "GraphQL", image: graphqlImg },
     { name: "Angular", image: angularImg },
     { name: "Vue", image: vueImg },
-    { name: "Kubernetes", image: null }
+    { name: "Kubernetes", image: KubernetesImg }
   ];
 
   const filteredServices = selectedCategory === 'all'
