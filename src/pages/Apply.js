@@ -115,17 +115,6 @@ const Apply = () => {
   }, []);
 
   useEffect(() => {
-    let timer;
-    if (formStatus === 'success') {
-      // Automatic redirect after 5 seconds
-      timer = setTimeout(() => {
-        navigate('/careers');
-      }, 5000);
-    }
-    return () => clearTimeout(timer);
-  }, [formStatus, navigate]);
-
-  useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
   }, []);
 
@@ -233,22 +222,33 @@ const Apply = () => {
 
 
             {formStatus === 'success' ? (
-              <div className="p-8 md:p-12 text-center flex flex-col items-center justify-center min-h-[400px] animate-in fade-in zoom-in duration-700">
+              <div className="p-8 md:p-12 text-center flex flex-col items-center justify-center min-h-[400px] border border-gray-100">
                 <div className="w-full bg-[#031d17] border border-[#0f5b4a] p-6 rounded-2xl text-center shadow-xl mb-8">
                   <span className="text-[#00d981] font-black text-2xl tracking-widest uppercase block">Successfully Submitted</span>
                 </div>
                 <p className="text-gray-600 font-medium mb-10 max-w-md mx-auto italic text-lg">
                   "Thank you for applying. Our recruiting team will review your application and get back to you soon."
                 </p>
-                <div className="flex flex-col gap-4 w-full max-w-xs mx-auto">
-                  <button
-                    onClick={() => navigate('/careers')}
-                    className="px-10 py-5 bg-blue-600 text-white font-black rounded-2xl hover:bg-black transition-all shadow-lg active:scale-95 duration-300 transform"
-                  >
-                    Go to Careers
-                  </button>
-                  <p className="text-gray-400 text-sm font-bold tracking-widest uppercase">Redirecting in 5s...</p>
-                </div>
+                <button
+                  onClick={() => {
+                    setFormStatus('idle');
+                    setFormData({
+                      fullName: '',
+                      email: '',
+                      phone: '',
+                      linkedin: '',
+                      portfolio: '',
+                      passedOutYear: '',
+                      experienceType: '',
+                      resume: '',
+                      coverLetter: ''
+                    });
+                    setErrors({});
+                  }}
+                  className="px-10 py-5 bg-blue-600 text-white font-black rounded-2xl hover:bg-black transition-all shadow-lg active:scale-95 duration-300 transform"
+                >
+                  Submit Another Application
+                </button>
               </div>
             ) : (
               <form onSubmit={handleApplicationSubmit} className="space-y-5 text-left relative">

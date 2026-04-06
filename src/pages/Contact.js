@@ -106,6 +106,7 @@ const Contact = () => {
   }, [location]);
 
   useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
 
     tl.fromTo(titleRef.current, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 1.2, delay: 0.2 })
@@ -285,13 +286,13 @@ const Contact = () => {
               {formStatus === 'success' ? (
                 <div className="bg-white p-12 rounded-[32px] text-center flex flex-col items-center justify-center min-h-[400px] border border-gray-100">
                   <div className="w-full bg-[#031d17] border border-[#0f5b4a] p-6 rounded-2xl text-center shadow-xl mb-8">
-                     <span className="text-[#00d981] font-black text-2xl tracking-widest uppercase block">Successfully Submitted</span>
+                    <span className="text-[#00d981] font-black text-2xl tracking-widest uppercase block">Successfully Submitted</span>
                   </div>
                   <p className="text-gray-600 font-medium mb-10 max-w-md mx-auto italic">
                     "We've received your message and our team will get back to you within 24 hours."
                   </p>
-                  <button 
-                    onClick={() => setFormStatus('')} 
+                  <button
+                    onClick={() => setFormStatus('')}
                     className="px-10 py-5 bg-blue-600 text-white font-black rounded-2xl hover:bg-black transition-all shadow-lg active:scale-95 transition-all duration-300 transform"
                   >
                     Send Another Message

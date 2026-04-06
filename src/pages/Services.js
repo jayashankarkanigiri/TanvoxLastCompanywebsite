@@ -49,6 +49,7 @@ const Services = () => {
   const ctaRef = useRef(null);
 
   useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
 
     // Hero Entrance Animations
