@@ -157,17 +157,17 @@ const Navbar = () => {
         : "bg-white/80 backdrop-blur-md border-b border-gray-200"
         }`}
     >
-      <div className="container mx-auto px-6 py-4 flex justify-between items-center">
+      <div className="container mx-auto px-6 py-3 md:py-2 flex justify-between items-center">
 
         {/* LOGO */}
         <Link to="/" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="flex items-center space-x-3 nav-logo group">
           <img
             src={Tanvox}
             alt="Tanvox Logo"
-            className="h-10 md:h-20 object-contain rounded-lg transition-transform duration-500"
+            className="h-12 md:h-12 object-contain rounded-lg transition-transform duration-500"
           />
-          <div className="flex flex-col ml-1">
-            <span className="text-2xl md:text-4xl font-black tracking-tight text-gradient leading-none">
+          <div className="flex flex-col ml-0">
+            <span className="text-2xl md:text-2xl font-black tracking-tight text-gradient leading-none">
               Tanvox
             </span>
             <span className="text-[10px] md:text-base font-bold tracking-widest uppercase text-gradient leading-tight pt-0 md:pt-1">

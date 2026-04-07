@@ -89,7 +89,8 @@ rel="noopener noreferrer"
 
           {/* Links Columns */}
           <div className="footer-col px-4 lg:col-span-1">
-            <h4 className="text-white text-xl font-black mb-8 tracking-tight uppercase text-xs text-blue-600">
+            <h4 className="text-white text-xl font-black mb-8 tracking-tight uppercase text-xs text-blue-400">
+             {/* <h4 className="text-white text-xs md:text-xl font-black mb-8 tracking-tight uppercase"> */}
               Elite Capabilities
             </h4>
             <ul className="space-y-4 text-gray-400">
@@ -104,7 +105,7 @@ rel="noopener noreferrer"
           </div>
 
           <div className="footer-col px-4 lg:col-span-1">
-            <h4 className="text-white text-xl font-black mb-8 tracking-tight uppercase text-xs text-blue-500 opacity-0 hidden md:block">
+            <h4 className="text-white text-xl font-black mb-8 tracking-tight uppercase text-blue-500 opacity-0 hidden md:block">
               More
             </h4>
             <ul className="space-y-4 text-gray-400">

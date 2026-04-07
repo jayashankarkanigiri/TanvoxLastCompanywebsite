@@ -57,12 +57,13 @@ const Careers = () => {
       { opacity: 0, y: 40 },
       {
         opacity: 1, y: 0,
-        duration: 0.8,
-        stagger: 0.15,
+        duration: 0.5,
+        stagger: 0.08,
+        ease: "power2.out",
         scrollTrigger: {
           trigger: benefitsRef.current,
-          start: "top 80%",
-          toggleActions: "play none none none"
+          start: "top 95%",
+          once: true
         }
       }
     );
@@ -73,12 +74,13 @@ const Careers = () => {
       { opacity: 0, x: -30 },
       {
         opacity: 1, x: 0,
-        duration: 0.8,
-        stagger: 0.2,
+        duration: 0.5,
+        stagger: 0.1,
+        ease: "power2.out",
         scrollTrigger: {
           trigger: openingsRef.current,
-          start: "top 85%",
-          toggleActions: "play none none none"
+          start: "top 95%",
+          once: true
         }
       }
     );
@@ -89,12 +91,13 @@ const Careers = () => {
       { opacity: 0, y: 60, scale: 0.95 },
       {
         opacity: 1, y: 0, scale: 1,
-        duration: 1,
-        stagger: 0.2,
+        duration: 0.5,
+        stagger: 0.1,
+        ease: "power2.out",
         scrollTrigger: {
           trigger: cultureRef.current,
-          start: "top 80%",
-          toggleActions: "play reverse play reverse"
+          start: "top 95%",
+          once: true
         }
       }
     );
@@ -218,7 +221,7 @@ const Careers = () => {
   return (
     <div className="min-h-screen bg-[#f8fafc] text-gray-900 overflow-hidden">
       {/* Hero Section */}
-      <section ref={heroRef} className="relative min-h-[90vh] flex items-center pt-24 pb-12 overflow-hidden">
+      <section ref={heroRef} className="relative min-h-screen flex items-center pt-20 pb-12 overflow-hidden">
         {/* Background Effects */}
         <div className="bg-mesh opacity-40"></div>
         <div className="grid-bg absolute inset-0"></div>
@@ -252,7 +255,7 @@ const Careers = () => {
             <div className="relative order-2 lg:order-1">
               <div ref={imageRef} className="relative z-10 overflow-hidden group hover:-translate-y-2 transition-transform duration-700">
                 <img
-                  fetchPriority="high"
+                  fetchpriority="high"
                   src={careersImg}
                   alt="Tanvox Future Careers"
                   className="w-full h-auto transition-all duration-700 object-cover scale-[1.02] mix-blend-multiply bg-transparent"

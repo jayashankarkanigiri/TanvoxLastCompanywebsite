@@ -81,47 +81,110 @@ const Services = () => {
     // --- ScrollTrigger Animations ---
 
     // Service Grid Stagger
-    const cards = gridRef.current.querySelectorAll('.elite-card');
+    // const cards = gridRef.current.querySelectorAll('.elite-card');
+    // gsap.fromTo(cards,
+    //   { opacity: 0, x: -100 },
+    //   {
+    //     opacity: 1, x: 0,
+    //     duration: 0.5,
+    //     stagger: 0.1,
+    //     scrollTrigger: {
+    //       trigger: gridRef.current,
+    //       start: "top 95%",
+    //       once: true
+    //     }
+    //   }
+    // );
+
+
+
+    if (gridRef.current) {
+  const cards = gridRef.current.querySelectorAll('.elite-card');
+
+  if (cards.length > 0) {
     gsap.fromTo(cards,
       { opacity: 0, x: -100 },
       {
-        opacity: 1, x: 0,
-        duration: 0.8,
-        stagger: 0.15,
+        opacity: 1,
+        x: 0,
+        duration: 0.5,
+        stagger: 0.1,
         scrollTrigger: {
           trigger: gridRef.current,
-          start: "top 85%",
-          toggleActions: "play reverse play reverse"
+          start: "top 95%",
+          once: true
         }
       }
     );
+  }
+}
 
     // Timeline Path Drawing
-    gsap.fromTo('.timeline-line',
+    // gsap.fromTo('.timeline-line',
+    //   { scaleY: 0 },
+    //   {
+    //     scaleY: 1,
+    //     ease: "none",
+    //     scrollTrigger: {
+    //       trigger: processRef.current,
+    //       start: "top 70%",
+    //       end: "bottom 30%",
+    //       scrub: 0.5
+    //     }
+    //   }
+    // );
+
+
+    if (processRef.current) {
+  const lines = processRef.current.querySelectorAll('.timeline-line');
+
+  if (lines.length > 0) {
+    gsap.fromTo(lines,
       { scaleY: 0 },
       {
         scaleY: 1,
         ease: "none",
         scrollTrigger: {
           trigger: processRef.current,
-          start: "top 60%",
+          start: "top 70%",
           end: "bottom 30%",
-          scrub: 3
+          scrub: 0.5
         }
       }
     );
+  }
+}
 
     // Process Cards Sequential Stagger
     const steps = processRef.current.querySelectorAll('.process-card');
+    // gsap.fromTo(steps,
+    //   { opacity: 0, y: 50 },
+    //   { opacity: 1, y: 0, duration: 0.8, stagger: 0.25, scrollTrigger: { trigger: processRef.current, start: "top 75%", once: true } }
+    // );
+
     gsap.fromTo(steps,
-      { opacity: 0, y: 50 },
-      { opacity: 1, y: 0, duration: 0.8, stagger: 0.25, scrollTrigger: { trigger: processRef.current, start: "top 75%", toggleActions: "play reverse play reverse" } }
-    );
+  { 
+    opacity: 0, 
+    x: (i) => i % 2 === 0 ? -80 : 80   // 🔥 LEFT-RIGHT like Home
+  },
+  { 
+    opacity: 1, 
+    x: 0, 
+    duration: 0.5, 
+    stagger: 0.15,
+    ease: "power3.out",
+    scrollTrigger: { 
+      trigger: processRef.current, 
+      start: "top 95%", 
+      once: true 
+    } 
+  }
+);
 
     const processImages = processRef.current.querySelectorAll('.group\\/img');
     gsap.fromTo(processImages,
       { opacity: 0, scale: 0.8, x: (i) => i % 2 === 0 ? 50 : -50 },
-      { opacity: 1, scale: 1, x: 0, duration: 1.2, stagger: 0.25, ease: 'back.out(1.5)', scrollTrigger: { trigger: processRef.current, start: "top 75%", toggleActions: "play reverse play reverse" } }
+      { opacity: 1, scale: 1, x: 0, duration: 0.6, stagger: 0.15, ease: 'back.out(1.5)', scrollTrigger: { trigger: processRef.current, start: "top 75%", once: true } }
     );
 
     // Tech Stack Cards
@@ -134,7 +197,7 @@ const Services = () => {
         stagger: 0.05,
         scrollTrigger: {
           trigger: techRef.current,
-          start: "top 90%",
+          start: "top 95%",
         }
       }
     );
@@ -147,7 +210,7 @@ const Services = () => {
         duration: 1.2,
         scrollTrigger: {
           trigger: ctaRef.current,
-          start: "top 90%",
+          start: "top 70%",
         }
       }
     );
@@ -257,7 +320,7 @@ const Services = () => {
   return (
     <div className="min-h-screen bg-[#f8fafc] text-gray-900 overflow-hidden">
       {/* Hero Section */}
-      <section ref={heroRef} className="relative min-h-[90vh] flex items-center pt-32  md:pt-40 pb-12 overflow-hidden">
+      <section ref={heroRef} className="relative min-h-screen flex items-center pt-20  md:pt-40 pb-12 overflow-hidden">
         {/* Background Effects */}
         <div className="bg-mesh opacity-10"></div>
         <div className="grid-bg absolute inset-0 opacity-50"></div>
@@ -291,7 +354,7 @@ const Services = () => {
             <div className="relative order-2 lg:order-1">
               <div ref={imageRef} className="relative z-10 overflow-hidden group hover:-translate-y-2 transition-transform duration-700">
                 <img
-                  fetchPriority="high"
+                  fetchpriority="high"
                   src={servicesImg}
                   alt="Tanvox Services Overview"
                   className="w-full h-auto transition-all duration-700 object-cover scale-[1.02] mix-blend-multiply bg-transparent"

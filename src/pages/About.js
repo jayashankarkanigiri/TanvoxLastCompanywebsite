@@ -49,15 +49,16 @@ const About = () => {
     if (storyRef.current) {
       const storyItems = storyRef.current.querySelectorAll('.bg-white');
       gsap.fromTo(storyItems,
-        { opacity: 0, y: 50 },
+        { opacity: 0, y: 40 },
         {
           opacity: 1, y: 0,
-          duration: 1,
-          stagger: 0.3,
+          duration: 0.5,
+          stagger: 0.12,
+          ease: "power2.out",
           scrollTrigger: {
             trigger: storyRef.current,
-            start: "top 80%",
-            toggleActions: "play reverse play reverse"
+            start: "top 95%",
+            once: true
           }
         }
       );
@@ -68,15 +69,16 @@ const About = () => {
     if (teamRef.current) {
       const teamMembers = teamRef.current.querySelectorAll('.bg-white');
       gsap.fromTo(teamMembers,
-        { opacity: 0, y: 60, scale: 0.95 },
+        { opacity: 0, y: 40, scale: 0.95 },
         {
           opacity: 1, y: 0, scale: 1,
-          duration: 1,
-          stagger: 0.1,
+          duration: 0.5,
+          stagger: 0.08,
+          ease: "power2.out",
           scrollTrigger: {
             trigger: teamRef.current,
-            start: "top 80%",
-            toggleActions: "play reverse play reverse"
+            start: "top 95%",
+            once: true
           }
         }
       );
@@ -100,7 +102,7 @@ const About = () => {
   return (
     <div className="min-h-screen bg-[#f8fafc] text-gray-900 overflow-hidden">
       {/* Hero Section */}
-      <section ref={heroRef} className="relative min-h-[90vh] flex items-center pt-24 pb-12 overflow-hidden">
+      <section ref={heroRef} className="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden">
         {/* Background Effects */}
         <div className="bg-mesh opacity-10"></div>
         <div className="grid-bg absolute inset-0 opacity-50"></div>
@@ -137,7 +139,7 @@ const About = () => {
             <div className="relative order-2 lg:order-1">
               <div ref={imageRef} className="relative z-10 overflow-hidden group hover:-translate-y-2 transition-transform duration-700">
                 <img
-                  fetchPriority="high"
+                  fetchpriority="high"
                   src={aboutUsImg}
                   alt="Tanvox Team Collaboration"
                   className="w-full h-auto transition-all duration-700 object-cover scale-[1.02] mix-blend-multiply bg-transparent"
@@ -229,6 +231,52 @@ const About = () => {
             </div>
           </div>
         </section>
+
+
+
+
+
+
+        {/* Vision & Mission Section */}
+<section className="py-12 md:py-16 bg-[#f8fafc] border-y border-gray-100">
+  <div className="container mx-auto px-6">
+
+    {/* Heading */}
+    <div className="text-center mb-16">
+      <h2 className="text-3xl md:text-5xl font-black text-gray-900">
+        Our <span className="text-gradient">Vision & Mission</span>
+      </h2>
+    </div>
+
+    {/* Cards */}
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+
+      {/* Vision */}
+      <div className="bg-white shadow-[0_10px_40px_rgba(0,0,0,0.3)] p-10 rounded-[32px] border border-gray-100 hover:border-blue-500/50 transition-all duration-300 hover:-translate-y-2 group">
+        <h3 className="text-2xl font-bold mb-4 text-blue-600 tracking-tight">
+          Our Vision
+        </h3>
+        <p className="text-gray-600 leading-relaxed">
+       To shape the future of digital transformation through innovative, scalable, and human-centered technologies that empower businesses worldwide.
+We strive to lead with innovation, inspire change, and create lasting impact through technology.
+        </p>
+      </div>
+
+      {/* Mission */}
+      <div className="bg-white shadow-[0_10px_40px_rgba(0,0To shape the future of digital transformation through innovative, scalable, and human-centered technologies that empower businesses worldwide.
+We strive to lead with innovation, inspire change, and create lasting impact through technology.,0,0.3)] p-10 rounded-[32px] border border-gray-100 hover:border-purple-500/50 transition-all duration-300 hover:-translate-y-2 group">
+        <h3 className="text-2xl font-bold mb-4 text-purple-600 tracking-tight">
+          Our Mission
+        </h3>
+        <p className="text-gray-600 leading-relaxed">
+      To build reliable and innovative digital solutions that transform ideas into successful business outcomes.
+We are committed to delivering high-quality, scalable, and efficient technologies that help businesses grow and stay competitive in a rapidly evolving digital world.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
 
         {/* Leadership Team */}
         <section ref={teamRef} className="py-32">

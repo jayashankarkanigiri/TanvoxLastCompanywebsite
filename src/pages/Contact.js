@@ -127,9 +127,10 @@ const Contact = () => {
     });
 
     const faqs = faqRef.current.querySelectorAll('.bg-white');
-    gsap.fromTo(faqs, { opacity: 0, x: 50 }, {
-      opacity: 1, x: 0, duration: 0.8, stagger: 0.1,
-      scrollTrigger: { trigger: faqRef.current, start: "top 85%", toggleActions: "play reverse play reverse" }
+    gsap.fromTo(faqs, { opacity: 0, x: 40 }, {
+      opacity: 1, x: 0, duration: 0.4, stagger: 0.08, ease: "power2.out",
+
+      scrollTrigger: { trigger: faqRef.current, start: "top 95%", once: true}
     });
 
     return () => {
@@ -178,7 +179,7 @@ const Contact = () => {
   return (
     <div className="min-h-screen bg-[#f8fafc] text-gray-900 overflow-hidden">
       {/* Hero Section */}
-      <section ref={heroRef} className="relative min-h-[90vh] flex items-center pt-24 pb-12 overflow-hidden">
+      <section ref={heroRef} className="relative min-h-screen flex items-center pt-20 pb-12 overflow-hidden">
         {/* Background Effects */}
         <div className="bg-mesh opacity-10"></div>
         <div className="grid-bg absolute inset-0 opacity-50"></div>
@@ -213,7 +214,7 @@ const Contact = () => {
             <div className="relative order-2 lg:order-1">
               <div ref={imageRef} className="relative z-10 overflow-hidden group hover:-translate-y-2 transition-transform duration-700">
                 <img
-                  fetchPriority="high"
+                  fetchpriority="high"
                   src={contactImg}
                   alt="Contact Tanvox Team"
                   className="w-full h-auto rounded-[32px] transition-all duration-700 object-cover scale-[1.02] mix-blend-multiply bg-transparent"

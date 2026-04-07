@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import './index.css';
 
+
 // Lazy load pages
 const Home = lazy(() => import('./pages/Home'));
 const About = lazy(() => import('./pages/About'));
@@ -20,7 +21,7 @@ const App = () => {
       <ScrollToTop />
       <div className="relative">
         <Navbar />
-        <Suspense fallback={<div className="min-h-screen bg-[#030712] flex items-center justify-center text-white font-bold text-xl">Loading...</div>}>
+        <Suspense fallback={<div className="min-h-screen bg-[#03071c2] flex items-center justify-center text-white font-bold text-xl">Loading...</div>}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />

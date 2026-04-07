@@ -11,6 +11,7 @@ import mvpArchImg from '../assets/mvp_architecture.png';
 import principalArchImg from '../assets/principal_architecture.png';
 import '../index.css';
 
+
 gsap.registerPlugin(ScrollTrigger);
 
 const Home = () => {
@@ -72,25 +73,25 @@ const Home = () => {
           trigger: archRef.current,
           start: "top center",
           end: "bottom center",
-          scrub: 1
+          scrub: 0.5
         }
       });
 
       const archCards = archRef.current.querySelectorAll('.arch-card');
       gsap.fromTo(archCards,
-        { opacity: 0, x: (i) => i % 2 === 0 ? -30 : 30 },
+        { opacity: 0, x: (i) => i % 2 === 0 ? -40 : 40 },
         {
-          opacity: 1, x: 0, duration: 0.8, stagger: 0.3,
-          scrollTrigger: { trigger: archRef.current, start: "top 70%", toggleActions: "play reverse play reverse" }
+          opacity: 1, x: 0, duration: 0.5, stagger: 0.12, ease: "power2.out",
+
+          scrollTrigger: { trigger: archRef.current, start: "top 95%", once:true }
         }
       );
 
       const archImages = archRef.current.querySelectorAll('.group\\/img');
-      gsap.fromTo(archImages,
-        { opacity: 0, scale: 0.8, x: (i) => i % 2 === 0 ? 50 : -50 },
+      gsap.fromTo(archImages,        { opacity: 0, scale: 0.9, x: (i) => i % 2 === 0 ? 60 : -60 },
         {
-          opacity: 1, scale: 1, x: 0, duration: 1, stagger: 0.3, ease: 'back.out(1.5)',
-          scrollTrigger: { trigger: archRef.current, start: "top 70%", toggleActions: "play reverse play reverse" }
+          opacity: 1, scale: 1, x: 0, duration: 0.6, stagger: 0.12, ease: 'back.out(1.2)',
+          scrollTrigger: { trigger: archRef.current, start: "top 90%", once:true }
         }
       );
     }
@@ -99,16 +100,16 @@ const Home = () => {
     // Leaders Stagger
     const leaderCards = leadersRef.current.querySelectorAll('.bg-white');
     gsap.fromTo(leaderCards,
-      { opacity: 0, y: 60, scale: 0.95 },
+      { opacity: 0, y: 40, scale: 0.95 },
       {
         opacity: 1, y: 0, scale: 1,
-        duration: 1.5,
-        stagger: 0.25,
-        ease: 'power3.out',
+        duration: 0.6,
+        stagger: 0.1,
+        ease: 'power2.out',
         scrollTrigger: {
           trigger: leadersRef.current,
-          start: "top 80%",
-          toggleActions: "play reverse play reverse"
+          start: "top 95%",
+          once: true
         }
       }
     );
@@ -116,15 +117,16 @@ const Home = () => {
     // Testimonials Reveal
     const testimonialCards = testimonialsRef.current.querySelectorAll('.bg-white');
     gsap.fromTo(testimonialCards,
-      { opacity: 0, scale: 0.9, x: 30 },
+      { opacity: 0, scale: 0.9, x: 40 },
       {
         opacity: 1, scale: 1, x: 0,
-        duration: 1.2,
-        stagger: 0.3,
+        duration: 0.5,
+        stagger: 0.1,
         scrollTrigger: {
           trigger: testimonialsRef.current,
-          start: "top 75%",
-          toggleActions: "play reverse play reverse"
+          start: "top 95%",
+          // toggleActions: "play none none none"
+          once: true
         }
       }
     );
@@ -177,7 +179,7 @@ const Home = () => {
   return (
     <div className="min-h-screen bg-[#f8fafc] text-gray-900 overflow-hidden">
       {/* Hero Section */}
-      <section ref={heroRef} className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+      <section ref={heroRef} className="relative min-h-screen flex items-center pt-24 overflow-hidden">
         {/* Background Effects */}
         <div className="bg-mesh opacity-10"></div>
         <div className="grid-bg absolute inset-0 opacity-50"></div>
@@ -221,7 +223,7 @@ const Home = () => {
               <div className="absolute -inset-4 bg-gradient-to-r from-blue-600/10 to-purple-600/10 blur-3xl rounded-[32px]"></div>
               <div ref={imageRef} className="relative z-10 overflow-hidden group hover:-translate-y-2 transition-transform duration-700">
                 <img
-                  fetchPriority="high"
+                  fetchpriority="high"
                   decoding="async"
                   src={homeBackground}
                   alt="Modern Tech"
@@ -308,9 +310,9 @@ const Home = () => {
         </section>
 
         {/* Leadership Section */}
-        <section ref={leadersRef} className="py-16 bg-[#f8fafc] border-y border-gray-100">
+        <section ref={leadersRef} className="py-16 md:py-12 bg-[#f8fafc] border-y border-gray-100">
           <div className="container mx-auto px-6">
-            <div className="text-center mb-20">
+            <div className="text-center mb-6 md:mb-12">
               <h2 className="text-3xl md:text-5xl font-black text-gray-900">
                 Visionary <span className="text-gradient">Leaders</span>
               </h2>
