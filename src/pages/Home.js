@@ -171,9 +171,9 @@ const Home = () => {
     { name: "Amaroju Rajkumar", content: "Exceptional service and innovative solutions that transformed our business." },
     { name: "Dachepally Prashanth", content: "Professional team that delivers on time and exceeds expectations." },
     { name: "Abdul hussain", content: "Outstanding technical expertise and customer support." },
-    { name: "Sarah Jenkins", content: "We couldn't be happier with the outcome. Highly recommend their services." },
-    { name: "Michael Chen", content: "Their attention to detail and proactive approach made all the difference." },
-    { name: "Priya Sharma", content: "A reliable partner for scaling our infrastructure. Excellent communication throughout." }
+    { name: "Jinka Venkata Ramana", content: "We couldn't be happier with the outcome. Highly recommend their services." },
+    { name: "Nayini Shiva Teja", content: "Their attention to detail and proactive approach made all the difference." },
+    { name: "Malathi Chythanya", content: "A reliable partner for scaling our infrastructure. Excellent communication throughout." }
   ];
 
   return (
@@ -183,6 +183,7 @@ const Home = () => {
         {/* Background Effects */}
         <div className="bg-mesh opacity-10"></div>
         <div className="grid-bg absolute inset-0 opacity-50"></div>
+        
 
         {/* Animated Glow Orbs Removed for Performance */}
 

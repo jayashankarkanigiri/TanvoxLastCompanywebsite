@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+
 import './index.css';
 
 
@@ -14,6 +15,7 @@ const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const Careers = lazy(() => import('./pages/Careers'));
 const Apply = lazy(() => import('./pages/Apply'));
 const Contact = lazy(() => import('./pages/Contact'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 const App = () => {
   return (
@@ -30,6 +32,7 @@ const App = () => {
             <Route path="/careers" element={<Careers />} />
             <Route path="/careers/apply/:id" element={<Apply />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
         <Footer />
